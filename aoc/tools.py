@@ -5,6 +5,52 @@ import importlib
 from types import ModuleType
 import glob
 import os
+import requests
+import subprocess
+
+
+def get_session_token() -> str:
+    """Read the AoC session cookie"""
+    token_file = ROOT / ".aoc_session"
+    if not token_file.exists():
+        raise FileNotFoundError("No session token found!")
+    return token_file.read_text().strip()
+
+
+def get_contact_email() -> str | None:
+    """Return the user's git email for User-Agent, or None if not set"""
+    try:
+        result = subprocess.run(
+            ["git", "config", "user.email"],
+            capture_output=True,
+            text=True,
+            check=True,
+            cwd=ROOT,
+        )
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return None
+    else:
+        return result.stdout.strip() or None
+
+
+def get_user_agent() -> str:
+    user_agent = "github.com/ZakLawrence/Advent-Of-Code-2026"
+    if email := get_contact_email():
+        user_agent += f" by ({email})"
+    return user_agent
+
+
+def get_input_data(day: int):
+    url = f"https://adventofcode.com/2026/day/{day}/input"
+    token = get_session_token()
+    user_agent = get_user_agent()
+    response = requests.get(
+        url,
+        cookies={"session": token},
+        headers={"User-Agent": user_agent},
+    )
+    response.raise_for_status()
+    return response.text
 
 
 def solutions_path(day: int) -> Path:
@@ -30,6 +76,8 @@ def new_day(day: int) -> None:
             print(f"Path: {rel} exists, skipping.")
         else:
             print(f"Path: {rel} creating.")
+            if path.name == "input.txt":
+                content = get_input_data(day)
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content)
 
