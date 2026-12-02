@@ -29,12 +29,16 @@ def part2(data):
     }
     for command in data:
         counts[command] += 1
-    current_distance += 6 * counts['r']
-    current_distance += (5 + 6 * (counts['v'] - 1))
-    current_distance += (5 + 6 * (counts['b'] - 1))
-    current_distance += (5 + 6 * (counts['g'] - 1))
-    current_distance += (5 + 6 * (counts['y'] - 1))
-    current_distance += (5 + 6 * (counts['o'] - 1))
+    # Technically works only if o != 0
+    # current_distance += 6 * counts['r']
+    # current_distance += (5 + 6 * (counts['v'] - 1))
+    # current_distance += (5 + 6 * (counts['b'] - 1))
+    # current_distance += (5 + 6 * (counts['g'] - 1))
+    # current_distance += (5 + 6 * (counts['y'] - 1))
+    # current_distance += (5 + 6 * (counts['o'] - 1))
+    order = ['r', 'v', 'b', 'g', 'y', 'o']
+    last = max(i for i, c in enumerate(order) if counts[c] > 0)
+    current_distance = 6 * len(data) - last
     return current_distance
 
 
