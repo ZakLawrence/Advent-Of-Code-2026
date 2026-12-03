@@ -4,6 +4,8 @@ Repository for Advent of code 2026 problem attempts
 Solutions
 ---
 Day 1: [Solution](https://github.com/ZakLawrence/Advent-Of-Code-2026/blob/main/solutions/day1.py)
+Day 2: [Solution](https://github.com/ZakLawrence/Advent-Of-Code-2026/blob/main/solutions/day2.py)
+Day 3: [Solution](https://github.com/ZakLawrence/Advent-Of-Code-2026/blob/main/solutions/day3.py)
 
 
 Attempted
