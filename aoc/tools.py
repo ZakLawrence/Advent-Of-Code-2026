@@ -50,7 +50,7 @@ def get_input_data(day: int):
         headers={"User-Agent": user_agent},
     )
     response.raise_for_status()
-    return response.text
+    return response.text.strip()
 
 
 def solutions_path(day: int) -> Path:
