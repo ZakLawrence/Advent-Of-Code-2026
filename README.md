@@ -8,6 +8,7 @@ Day 2: [Solution](https://github.com/ZakLawrence/Advent-Of-Code-2026/blob/main/s
 Day 3: [Solution](https://github.com/ZakLawrence/Advent-Of-Code-2026/blob/main/solutions/day3.py)
 Day 4: [Solution](https://github.com/ZakLawrence/Advent-Of-Code-2026/blob/main/solutions/day4.py)
 Day 5: [Solution](https://github.com/ZakLawrence/Advent-Of-Code-2026/blob/main/solutions/day5.py)
+Day 6: [Solution](https://github.com/ZakLawrence/Advent-Of-Code-2026/blob/main/solutions/day6.py)
 
 
 Attempted
