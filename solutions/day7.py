@@ -1,6 +1,6 @@
+import numpy as np
 """Advent of Code 2026 - Day 7 Solution"""
 "https://adventofcode.com/2026/day/7"
-import numpy as np
 
 
 def parse_xy(point):
@@ -13,7 +13,7 @@ def locate(name, instructions):
             case ["at", coords]:
                 return parse_xy(coords)
             case [offset, "from", reference]:
-                dx, dy = parse_xy(offset) 
+                dx, dy = parse_xy(offset)
                 x, y = locate(reference, instructions)
                 if x and y:
                     return (x + dx, y + dy)
@@ -131,7 +131,10 @@ def part2(data):
 
     x_pos = []
     for axis in (0, 1):
-        rows = [r for rel in relations if (r := row_for(rel, axis, placed, idx))]
+        rows = [
+            r for rel in relations
+            if (r := row_for(rel, axis, placed, idx))
+        ]
         A = np.array([row for row, _ in rows])
         b = np.array([rhs for _, rhs in rows])
         sol, *_ = np.linalg.lstsq(A, b, rcond=None)
